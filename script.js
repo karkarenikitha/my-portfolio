@@ -1,3 +1,4 @@
+
 const form = document.getElementById("contactForm");
 const status = document.getElementById("formStatus");
 
@@ -9,7 +10,7 @@ form.addEventListener("submit", async function(event) {
     const message = document.getElementById("message").value.trim();
 
     try {
-        const response = await fetch("http://127.0.0.1:8000/contact", {
+        const response = await fetch("https://my-portfolio-api-jke8.onrender.com/contact", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
