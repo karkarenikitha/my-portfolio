@@ -36,3 +36,28 @@ form.addEventListener("submit", async function(event) {
         console.error(error);
     }
 });
+const navLinks = document.querySelectorAll("nav a");
+const sections = document.querySelectorAll(".content-section");
+
+navLinks.forEach(link => {
+    link.addEventListener("click", function(event) {
+        event.preventDefault();
+
+        const targetId = this.getAttribute("href").substring(1);
+
+        sections.forEach(section => {
+            section.classList.remove("active");
+        });
+
+        const selectedSection = document.getElementById(targetId);
+
+        if (selectedSection) {
+            selectedSection.classList.add("active");
+
+            selectedSection.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+    });
+});
